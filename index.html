@@ -349,10 +349,10 @@ function show(name){
     ph.scrollTop=0; next.classList.add('on');
     if(prev && !reduce()){ next.classList.remove('enter'); void next.offsetWidth; next.classList.add('enter'); setTimeout(()=>next.classList.remove('enter'),460); }
   }
-  track('screen_'+name);
+  if(name!=='result') track('screen_'+name);
   if(name==='input'){ startChat(); } else { chatRun++; $('picker').classList.remove('on'); }
   if(name==='draw'){ $('drawStar').innerHTML=SPARK(); playSpark($('drawStar').firstChild); const dur = reduce() ? 400 : 3000; drawTimer = setTimeout(()=>{ if(document.querySelector('#s-draw.on')) show('result'); }, dur); }
-  if(name==='result'){ result = compute(); }
+  if(name==='result'){ result = compute(); track('screen_result',{type:result.type.id}); }
   if(name==='result'){ $('resQ').textContent=`${CM}월, ${state.nick}님은`; $('s-result').style.setProperty('--res-bg',result.type.bg); $('cardSlot').innerHTML = resultCard(result); const sc=$('s-result'); sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play'); }
 }
 let toastT; function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),1800); }
@@ -413,7 +413,7 @@ function startEdit(kind){
 $('nick').addEventListener('input',()=>{$('sendName').disabled=!$('nick').value.trim()});
 $('composer').addEventListener('submit',async e=>{
   e.preventDefault(); const nick=$('nick').value.trim(); if(!nick) return;
-  const run=chatRun; state.nick=nick; $('composer').hidden=true; $('nick').blur();
+  const run=chatRun; track('input_submitted',{type:'name'}); state.nick=nick; $('composer').hidden=true; $('nick').blur();
   if(editing==='name'){ editing=null; aName.firstChild.textContent=nick; aName.setAttribute('aria-label',nick+', 수정하기');
     if(q2line) q2line.textContent=`${nick}님, 좋은 이름이에요 ☺️\n마지막으로 생년월일을 알려주세요.`; if(q2line && !aBirth) openPicker(); return; }
   aName=answer(g1,nick,'name'); setProgress(50);
@@ -438,7 +438,7 @@ for(const id of ['wy','wm','wd']){
   $(id).addEventListener('keydown',e=>{ if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); $(id).scrollBy({top:e.key==='ArrowDown'?44:-44}); } });
 }
 $('pickDone').addEventListener('click',async()=>{
-  const run=chatRun; pick={y:wheelVal($('wy')),m:wheelVal($('wm')),d:wheelVal($('wd'))};
+  const run=chatRun; track('input_submitted',{type:'birth'}); pick={y:wheelVal($('wy')),m:wheelVal($('wm')),d:wheelVal($('wd'))};
   state={nick:state.nick, by:pick.y, bm:pick.m, bd:pick.d};
   try{localStorage.setItem('lucky-input',JSON.stringify(state))}catch(e){}
   $('picker').classList.remove('on');
@@ -504,6 +504,8 @@ $('save').addEventListener('click', async ()=>{
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.append(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast('이미지를 저장했어요');
 });
+
+document.querySelector('#s-landing [data-go="input"]').addEventListener('click',()=>track('landing_cta_clicked'));
 
 show('landing');
 }
