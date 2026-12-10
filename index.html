@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>이번 달, 나에게 생길 럭키한 일 | 이름과 생일로 보는 행운 카드</title>
+<meta name="description" content="이름과 생년월일만 넣으면 이번 달 나에게 찾아올 행운을 카드로 알려줘요. 같은 사람은 한 달 내내 같은 카드! 무료 행운 테스트, 친구와 결과를 비교해 보세요.">
+<meta name="keywords" content="이번달 운세, 행운 테스트, 월간 운세, 무료 운세, 행운 카드, 이름 운세, 생일 운세, 심리테스트">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://eunji-design.github.io/lucky/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이번 달 럭키">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이번 달, 나에게 어떤 행운이 생길까요?">
+<meta property="og:description" content="이름과 생일로 보는 이번 달 행운 카드. 친구는 어떤 카드가 나올까요?">
+<meta property="og:url" content="https://eunji-design.github.io/lucky/">
+<meta property="og:image" content="https://eunji-design.github.io/lucky/og/main.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="이번 달 행운 카드 미리보기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이번 달, 나에게 어떤 행운이 생길까요?">
+<meta name="twitter:description" content="이름과 생일로 보는 이번 달 행운 카드">
+<meta name="twitter:image" content="https://eunji-design.github.io/lucky/og/main.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "이번 달 럭키", "url": "https://eunji-design.github.io/lucky/", "description": "이름과 생년월일만 넣으면 이번 달 나에게 찾아올 행운을 카드로 알려줘요. 같은 사람은 한 달 내내 같은 카드! 무료 행운 테스트, 친구와 결과를 비교해 보세요.", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any", "inLanguage": "ko-KR", "image": "https://eunji-design.github.io/lucky/og/main.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* VOICE: 은지 디자인 시스템(Figma 메인 페이지)을 그대로 따름. 흰 화면, 초록 포인트
+   IDEA: 실제 서비스 화면 그대로 눌러 보는 프로토타입
+   PICTURE: 휴대폰 화면 자체, 랜딩의 노랑-초록 글로우
+   COLOUR and TYPE: tokens.css (Primary, textPrimary, textWhite / Pretendard 3단계)
+   LAYOUT: 가운데 402x874 화면, 옆에 화면 이동과 메모 */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--temp-bg-canvas);color:var(--system-text-textPrimary);font:16px/1.55 var(--font-family);overflow-x:clip}
+h1,h2,p{margin:0}
+.wrap{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:16px}
+.side h1{font-size:28px;line-height:1.3;font-weight:700;letter-spacing:-0.4px;margin:0 0 10px;text-wrap:balance}
+.side p{margin:0 0 14px;color:var(--temp-text-secondary);max-width:60ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.tabs button{font:600 15px var(--font-family);min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--system-line-linePrimary);background:#fff;color:var(--system-text-textPrimary);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--system-text-textPrimary);border-color:var(--system-text-textPrimary);color:var(--system-text-textWhite)}
+.note{background:#fff;border:1px solid var(--system-line-linePrimary);border-radius:16px;padding:18px 20px}
+.note h2{font:700 15px var(--font-family);margin:0 0 6px}
+.note p{margin:0;font-size:15px}
+.note small{display:block;margin-top:10px;color:var(--temp-text-secondary);font-size:13px}
+.phone{background:var(--system-bg-bgPrimary);border-radius:32px;width:100%;max-width:var(--screen-maxWidth);height:min(var(--screen-maxHeight),calc(100svh - 32px));min-height:560px;position:relative;overflow:hidden auto;box-shadow:0 1px 2px rgba(59,68,83,.06),0 12px 40px rgba(59,68,83,.10)}
+.scr{display:none;flex-direction:column;min-height:100%;padding:22px var(--screen-paddingX) 38px;position:relative;background:var(--system-bg-bgPrimary)}.scr.on{display:flex}
+/* 화면 전환: 새 화면은 오른쪽에서 왼쪽으로, 이전 화면은 opacity 1 → 0 */
+.scr.on.enter{z-index:3;animation:pageIn .44s cubic-bezier(.22,.8,.24,1) both}
+.scr.leaving{display:flex;position:absolute;left:0;right:0;min-height:100%;z-index:2;pointer-events:none;animation:pageOut .44s ease both}
+@keyframes pageIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes pageOut{from{opacity:1}to{opacity:0}}
+.phone{overflow-x:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--temp-text-secondary);margin-bottom:18px;min-height:40px}
+.lead{color:var(--temp-text-secondary);margin:4px 0 20px}
+.btn{font-family:var(--font-family);font-size:var(--f16-SemiBd-Center-size);line-height:var(--f16-SemiBd-Center-lineHeight);font-weight:var(--f16-SemiBd-Center-weight);letter-spacing:var(--f16-SemiBd-Center-letterSpacing);height:var(--button-height);border-radius:var(--button-radius);border:0;background:var(--Primary);color:var(--system-text-textWhite);cursor:pointer;width:100%;margin-top:10px;padding:10px}
+.btn.ghost{background:#fff;color:var(--system-text-textPrimary);border:1px solid var(--system-line-linePrimary)}
+.btn.sm{width:auto;height:40px;margin:0;padding:0 14px;font-size:14px}
+.btn:focus-visible,.tabs button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--Primary);outline-offset:2px}
+.spacer{flex:1}
+label{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+input,select{font:16px var(--font-family);width:100%;height:52px;border-radius:var(--button-radius);border:1px solid var(--system-line-linePrimary);background:#fff;color:var(--system-text-textPrimary);padding:0 14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+.err{color:#e5484d;font-size:13px;min-height:20px;margin-top:6px}
+.clover{width:100%;height:auto;display:block}
+
+/* 랜딩: Figma 6:1280 */
+.landing{padding:min(165px,19svh) var(--screen-paddingX) 0;overflow:hidden}
+.glow.top{top:-144px}
+.glow.top .b-y{left:260px;top:20px}
+.glow.top .b-g{left:150px;top:220px}
+.glow.top .b-m{left:120px;top:280px}
+.glow{position:absolute;left:50%;top:33.3%;width:936px;height:989px;margin-left:-468px;pointer-events:none;z-index:0}
+.glow img{display:block;width:100%;height:100%}
+/* 살아 있는 글로우: 흐린 색 덩어리 3개가 서로 다른 주기로 천천히 떠다님 (레퍼런스: kanana 배경) */
+.aurora{animation:auroraIn 2s ease-out both}
+.blob{position:absolute;border-radius:50%;filter:blur(28px);will-change:transform}
+.b-y{width:520px;height:480px;left:200px;top:40px;background:radial-gradient(closest-side,var(--glow-yellow),transparent);animation:driftY 7s ease-in-out infinite alternate}
+.b-g{width:600px;height:560px;left:160px;top:250px;background:radial-gradient(closest-side,var(--glow-green),transparent);animation:driftG 9s ease-in-out infinite alternate}
+.b-m{width:420px;height:400px;left:110px;top:300px;background:radial-gradient(closest-side,var(--glow-mint),transparent);animation:driftM 6s ease-in-out infinite alternate}
+/* 노랑 덩어리 색 변화: 노랑 → 파랑 → 노랑 (파랑 층을 겹쳐 투명도로 교차) */
+.b-y::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,var(--glow-blue),transparent);opacity:0;animation:yToBlue 8s ease-in-out infinite}
+@keyframes yToBlue{0%,10%{opacity:0}45%,55%{opacity:1}90%,100%{opacity:0}}
+@keyframes auroraIn{from{opacity:0}to{opacity:1}}
+@keyframes driftY{0%{transform:translate(-90px,0) scale(.9)}50%{transform:translate(110px,60px) scale(1.15)}100%{transform:translate(-30px,140px) scale(1)}}
+@keyframes driftG{0%{transform:translate(120px,40px) scale(1.1)}50%{transform:translate(-130px,-80px) scale(.9)}100%{transform:translate(40px,-140px) scale(1.15)}}
+@keyframes driftM{0%{transform:translate(0,60px) scale(.9)}50%{transform:translate(170px,-90px) scale(1.2)}100%{transform:translate(260px,40px) scale(1)}}
+.landing>*:not(.glow){position:relative;z-index:1}
+.landing .glow{position:absolute;z-index:0}
+.eyebrow{color:var(--Primary);animation:fadeEyebrow 2s linear both}
+.land-title{text-align:center;margin-top:12px;color:var(--system-text-textPrimary);animation:fadeTitle 2s linear both}
+.cta{margin:0 calc(var(--screen-paddingX) * -1);padding:0 var(--screen-paddingX) 40px}
+.cta .btn{height:var(--button-lg-height);border-radius:var(--button-lg-radius)}
+.cta .btn{margin:0}
+@keyframes fadeEyebrow{0%{animation-timing-function:ease-out;opacity:0}68.072%{opacity:1}100%{opacity:1}}
+@keyframes fadeTitle{0%{opacity:0}21.524%{animation-timing-function:ease-out;opacity:0}68.072%{opacity:1}100%{opacity:1}}
+
+/* 입력 대화: Figma 6:1639 */
+.chat{padding:0 var(--screen-paddingX);overflow:hidden}
+.chat>.glow{position:absolute;z-index:0}
+.chat-list{position:relative;z-index:1}.composer{z-index:2}
+.chat-list{display:flex;flex-direction:column;align-items:flex-end;gap:16px;padding:40px 0 24px}
+.chat-head{position:sticky;top:0;z-index:4;background:var(--system-bg-bgPrimary);margin:0 calc(var(--screen-paddingX) * -1);padding:14px var(--screen-paddingX) 0}
+.appbar{height:60px;margin:0 calc(var(--screen-paddingX) * -1);padding:6px 12px;display:flex;align-items:center;position:relative;z-index:4}
+.iconbtn{width:48px;height:48px;display:grid;place-items:center;border:0;background:none;color:var(--system-text-textPrimary);cursor:pointer;border-radius:12px}
+.chat-head .progress{margin:8px 0 0;max-width:none;padding-bottom:4px}
+.progress .fill{transition:width .5s cubic-bezier(.22,.8,.24,1)}
+.group{display:flex;flex-direction:column;align-items:flex-end;gap:8px;width:100%}
+.q{display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:100%;color:var(--system-text-textPrimary);white-space:pre-line}
+.q .spark{width:20px;height:20px;display:block;position:relative}
+/* 별: 작은 원이 부드럽게 별 모양으로 바뀐 뒤(0.6s), 타이핑이 시작되면 한 바퀴만 회전(빠르게 출발 → 천천히 멈춤) */
+.spark-wrap{display:block;width:20px;height:20px;animation:fadeIn .25s ease-out both}
+.spark-wrap.spin{animation:starSpin 1.2s cubic-bezier(.12,.8,.25,1) 1 both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes starSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.q p{min-height:48px}
+.a{display:inline-flex;gap:10px;align-items:center;padding:14px 16px;border-radius:18px 18px 0 18px;background:var(--Primary);color:var(--system-text-textWhite);box-shadow:var(--박스);border:0;font:inherit;cursor:pointer;animation:popIn .28s ease-out both;max-width:100%}
+.a img{flex:none;display:block}
+.pill{border:0;cursor:pointer;background:var(--Primary);color:var(--system-text-textWhite);border-radius:48px;padding:14px 18px;box-shadow:var(--박스);animation:popIn .28s ease-out both}
+.caret::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--Primary);animation:blink .8s steps(1) infinite}
+input,textarea{caret-color:var(--Primary)}
+@keyframes blink{50%{opacity:0}}
+@keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.composer{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 0 28px;background:linear-gradient(transparent,var(--system-bg-bgPrimary) 30%);animation:popIn .28s ease-out both}
+.composer[hidden]{display:none}
+.composer input{flex:1;height:52px}
+.send{flex:none;width:52px;height:52px;border-radius:var(--button-radius);border:0;background:var(--Primary);color:var(--system-text-textWhite);display:grid;place-items:center;cursor:pointer}
+.send:disabled{opacity:.35;cursor:default}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.picker-sheet{position:absolute;left:0;right:0;bottom:0;z-index:5;background:var(--system-bg-bgPrimary);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.10);padding:20px var(--screen-paddingX) 28px;transform:translateY(110%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.picker-sheet.on{transform:none}
+.picker-title{font-weight:700;margin-bottom:8px}
+.wheels{position:relative;display:grid;grid-template-columns:1.3fr 1fr 1fr;height:220px;margin-bottom:8px;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.wheel{overflow-y:auto;scroll-snap-type:y mandatory;padding:88px 0;scrollbar-width:none;text-align:center;outline:none}
+.wheel::-webkit-scrollbar{display:none}
+.wheel div{height:44px;line-height:44px;scroll-snap-align:center;font-size:18px;font-weight:500;color:var(--system-text-textPrimary)}
+.wheel-band{position:absolute;left:0;right:0;top:88px;height:44px;border-radius:12px;background:var(--temp-primary-tint);z-index:-1}
+/* 프로그레스바: Figma 6:1862 (Property 1 = 0% / 100%) */
+.progress{display:flex;gap:10px;align-items:center;margin:0 auto 8px;width:100%;max-width:355px}
+.progress .track{flex:1;height:8px;border-radius:12px;background:var(--system-line-lineSecondary);overflow:hidden}
+.progress .fill{height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,var(--progress-from),var(--progress-to));background-size:var(--track-w,308px) 100%}
+.progress .pct{width:40px;flex:none;white-space:nowrap;text-align:right;color:var(--system-text-textSecondary)}
+.draw{padding:14px var(--screen-paddingX) 0;overflow:hidden}
+.draw-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:253px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:1}
+.draw-c p{margin:0;color:var(--system-text-textPrimary)}
+.draw-star,.draw-star .spark-wrap,.draw-star .spark{display:block;width:42px;height:42px}
+.draw>.glow{position:absolute;z-index:0}
+.drawbox{flex:1;display:grid;place-items:center;perspective:900px}
+.deck{width:220px;height:275px;position:relative;transform-style:preserve-3d}
+.deck div{position:absolute;inset:0;border-radius:18px;background:var(--Primary)}
+.deck .b1{transform:rotate(-8deg) translateX(-14px);background:#ffe9a8}
+.deck .b2{transform:rotate(6deg) translateX(12px);background:var(--temp-primary-tint)}
+.deck .b3{display:grid;place-items:center;color:var(--system-text-textWhite);font:700 64px var(--font-family)}
+.shuffle .b1{animation:sh1 .6s ease-in-out infinite alternate}.shuffle .b2{animation:sh2 .6s ease-in-out infinite alternate}.shuffle .b3{animation:pop 1.2s ease-in-out infinite}
+@keyframes sh1{to{transform:rotate(-16deg) translateX(-40px)}}@keyframes sh2{to{transform:rotate(14deg) translateX(40px)}}@keyframes pop{50%{transform:scale(1.06) rotate(-2deg)}}
+.card{border:1px solid var(--system-line-linePrimary);border-radius:20px;padding:20px 20px 16px;aspect-ratio:4/5;display:flex;flex-direction:column;background:#fff;color:var(--system-text-textPrimary);position:relative;overflow:hidden}
+.card.rare{background:var(--temp-primary-tint);border-color:#cdeedb}
+.card.legend{background:var(--system-text-textPrimary);border-color:var(--system-text-textPrimary);color:var(--system-text-textWhite)}
+.card .hd{font-size:14px;font-weight:600}
+.badge{align-self:flex-start;font-size:12px;font-weight:700;border-radius:12px;padding:3px 10px;margin-top:8px;background:var(--Primary);color:var(--system-text-textWhite)}
+.card .ttl{margin:auto 0 8px;max-width:11em}
+.card .desc{font-size:14px;margin:0 0 14px;opacity:.85}
+.card dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 20%,transparent);padding-top:10px}
+.card dt{font-size:12px;opacity:.7}.card dd{margin:0;font-weight:700;font-size:14px;white-space:nowrap}
+.card .url{font-size:12px;opacity:.6;margin-top:10px}
+.card .cl{position:absolute;right:-18px;top:-18px;width:150px}
+.reveal{animation:flip .7s cubic-bezier(.2,.8,.2,1.2)}
+@keyframes flip{from{transform:rotateY(90deg) scale(.9)}to{transform:none}}
+/* 결과 화면 (Figma 3번, node 12:1945) */
+.result{padding:14px var(--screen-paddingX) 40px;overflow:hidden}
+.result::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--res-bg,var(--Primary)),var(--system-bg-bgPrimary));opacity:.2;pointer-events:none}
+.result>*{position:relative}
+.res-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:8px 0 50px}
+.res-head{display:flex;flex-direction:column;gap:6px;text-align:center}
+.res-head p{margin:0}
+.result .appbar{justify-content:space-between}
+.retry{border:0;background:none;padding:12px;cursor:pointer;font-family:var(--font-family);font-size:14px;line-height:20px;font-weight:500;letter-spacing:-0.3px;color:var(--system-text-textSecondary)}.res-eyebrow{color:var(--system-text-textSecondary)}.res-q{color:var(--system-text-textPrimary)}
+.f20-SemiBd-Center{font-family:var(--font-family);font-size:20px;line-height:30px;font-weight:600;letter-spacing:-0.4px;text-align:center}
+.res-slot{width:100%;max-width:320px;perspective:1200px}
+.rcard{background:linear-gradient(-0.47deg,var(--card-from),var(--card-to));border-radius:32px;padding:32px 16px;display:flex;flex-direction:column;align-items:center;gap:12px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.08));color:var(--system-text-textWhite)}
+.rcard h2{white-space:nowrap;margin:0;font:600 22px/32px var(--font-family); /* web/f22/SemiBd/Center */letter-spacing:-0.4px;text-align:center;max-width:288px;word-break:keep-all}
+.rcard .art{display:flex;flex-direction:column;align-items:center}
+.rcard img{width:238px;height:238px;max-width:100%;object-fit:cover}
+.rcard .score{display:flex;gap:4px;padding:12px 20px;border-radius:40px;background:#0000001a;margin:0;font:600 14px/20px var(--font-family);letter-spacing:-0.3px;white-space:nowrap}
+.res-btns{display:flex;gap:10px}
+.rbtn{flex:1 0 0;min-width:0;height:var(--button-lg-height);border-radius:var(--button-lg-radius);border:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:10px;font-family:var(--font-family);font-size:16px;line-height:24px;font-weight:600;letter-spacing:-0.3px;cursor:pointer;white-space:nowrap}
+.rbtn.tertiary{background:var(--system-btn-btnTertiary);color:var(--system-text-textSecondary)}
+.rbtn.primary{background:var(--Primary);color:var(--system-text-textWhite)}
+/* 카드 등장: 화면 밖 아래에서 제자리로 올라오며 카드 자체의 세로 중심축을 기준으로 한 바퀴 회전(rotateY, 빠르게 출발 → 천천히 멈춤) */
+.result.play .res-head{animation:resFade .5s ease-out both}
+.result.play .rcard{transform-origin:50% 50%;animation:cardIn 1.2s .35s cubic-bezier(.16,.84,.3,1) both}
+.result.play .res-btns{animation:resFade .45s 1.35s ease-out both}
+@keyframes resFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{transform:translateY(110vh) rotateY(-360deg)}to{transform:translateY(0) rotateY(0)}}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(59,68,83,.15);padding:18px 20px 26px;transform:translateY(110%);transition:transform .3s ease;z-index:5}
+.sheet.on{transform:none}
+.sheet h3{margin:0 0 4px;font-size:15px}.sheet p{margin:0 0 12px;font-size:13px;color:var(--temp-text-secondary)}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:12px}
+.apps span{display:block;width:48px;height:48px;border-radius:14px;margin:0 auto 4px;background:var(--temp-bg-canvas)}
+.toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--system-text-textPrimary);color:var(--system-text-textWhite);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:6}
+.toast.on{opacity:1}
+.from{font-size:15px;margin:0 0 12px}
+.mini{transform:scale(.86);transform-origin:top center;margin-bottom:-60px}
+
+@media (max-width:440px){.wrap{padding:0}.phone{max-width:none;height:100svh;min-height:0;border-radius:0;box-shadow:none}}@media (min-width:441px) and (max-height:700px){.wrap{padding:0}.phone{height:100svh;min-height:0;border-radius:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="phone" id="phone">
+    <section class="scr on landing" id="s-landing" aria-label="랜딩">
+      <div class="glow aurora" aria-hidden="true"><i class="blob b-y"></i><i class="blob b-g"></i><i class="blob b-m"></i></div>
+      <p class="eyebrow web-f20-Bd-Center">두근 두근</p>
+      <h1 class="land-title f28-Bd-Left" id="landTitle">이번 달, 나에게<br>어떤 행운이 생길까요?</h1>
+      <p class="sr">이름과 생년월일을 입력하면 이번 달 나에게 찾아올 행운을 카드로 알려주는 무료 행운 테스트예요. 같은 사람은 한 달 내내 같은 카드가 나와요.</p>
+      <div class="spacer"></div>
+      <div class="cta"><button class="btn" data-go="input">무료로 알아보기</button></div>
+    </section>
+
+    <section class="scr chat" id="s-input" aria-label="입력 대화">
+      <div class="glow aurora" aria-hidden="true"><i class="blob b-y"></i><i class="blob b-g"></i><i class="blob b-m"></i></div>
+      <header class="chat-head"><div class="appbar"><button class="iconbtn" data-go="landing" aria-label="뒤로"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 12H4.5M10.5 5.5 4 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <div class="progress" role="progressbar" aria-label="입력 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track"><div class="fill" id="pFill"></div></div><span class="pct f14-SemiBd-Left" id="pPct">0%</span></div>
+      </header>
+      <div class="chat-list" id="chatList" aria-live="polite"></div>
+      <div class="spacer"></div>
+      <form class="composer" id="composer" hidden novalidate>
+        <label class="sr" for="nick">이름</label>
+        <input id="nick" maxlength="8" autocomplete="name" placeholder="이름을 입력해 주세요" enterkeyhint="send">
+        <button class="send" id="sendName" aria-label="보내기" disabled><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+      <div class="picker-sheet" id="picker" role="dialog" aria-label="생년월일 선택">
+        <p class="picker-title f16-Md-Left">생년월일</p>
+        <div class="wheels">
+          <div class="wheel" id="wy" tabindex="0" aria-label="연도"></div>
+          <div class="wheel" id="wm" tabindex="0" aria-label="월"></div>
+          <div class="wheel" id="wd" tabindex="0" aria-label="일"></div>
+          <div class="wheel-band" aria-hidden="true"></div>
+        </div>
+        <button class="btn" id="pickDone">확인</button>
+      </div>
+    </section>
+
+    <section class="scr draw" id="s-draw" aria-label="로딩">
+      <div class="glow aurora" aria-hidden="true"><i class="blob b-y"></i><i class="blob b-g"></i><i class="blob b-m"></i></div>
+      <div class="draw-c"><span class="draw-star" id="drawStar"></span><p class="f16-SemiBd-Center">행운의 기운을<br>찾고있어요</p></div>
+    </section>
+
+    <section class="scr result" id="s-result" aria-label="결과">
+      <div class="appbar"><button class="iconbtn" data-go="landing" aria-label="처음으로"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 12H4.5M10.5 5.5 4 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="retry" data-go="landing">다시하기</button></div>
+      <div class="res-main">
+        <div class="res-head"><p class="f16-SemiBd-Center res-eyebrow">두근 두근</p><p class="res-q f20-SemiBd-Center" id="resQ"></p></div>
+        <div id="cardSlot" class="res-slot"></div>
+      </div>
+      <div class="res-btns"><button class="rbtn tertiary" id="save"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M11 3.5v10M6.8 9.6 11 13.8l4.2-4.2M4 17.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>이미지 저장</button><button class="rbtn primary" id="share"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M11 13.5V3.5M6.8 7.4 11 3.2l4.2 4.2M7 10H5.5v8h11v-8H15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>친구에게 공유</button></div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+</main>
+
+<script>
+{
+/* 결과 10종 (Figma 22:2395, 12/10). card = 카드 그라데이션 [아래, 위], bg = 화면 상단 배경색(20%) */
+const TYPES = [
+ {id:'clover', title:'뜻밖의 곳에서\n좋은 기회가 찾아와요', score:80, card:['#22b68a','#00aa47'], bg:'#2ab76a'},
+ {id:'piggy',  title:'생각지 못한 곳에서\n금전운이 들어와요', score:85, card:['#e9c0c0','#f07549'], bg:'#b7542a'},
+ {id:'heart',  title:'도와줄\n귀인을 만나요', score:75, card:['#eabd9f','#de578b'], bg:'#b72a6e'},
+ {id:'clap',   title:'막혀 있던 일이\n술술 풀려요', score:90, card:['#9395ff','#1d5ba7'], bg:'#468be0'},
+ {id:'bouquet',title:'힘든 일보다\n웃을 일이 많아져요', score:90, card:['#99c7e7','#7558c4'], bg:'#734ddb'},
+ {id:'rabbit', title:'꼭 맞는\n새로운 인연이 다가와요', score:85, card:['#d6a3b8','#5d2846'], bg:'#8d2ab7'},
+ {id:'flower', title:'애써 온 일이\n결실을 맺어요', score:98, card:['#ffc595','#e06c96'], bg:'#b72a62'},
+ {id:'plane',  title:'갑자기 설레이는\n여행 일정이 잡혀요', score:75, card:['#81d89c','#0075dc'], bg:'#2a81b7'},
+ {id:'food',   title:'생각지 못한 곳에서\n인생 맛집을 찾아요', score:75, card:['#f3d3ad','#b97341'], bg:'#b7592a'},
+ {id:'trophy', title:'도전한 일에서\n큰 성과를 내요', score:95, card:['#ff9393','#1c414d'], bg:'#303b58'}
+];
+const R = [
+ ['common','금전','잊고 있던 돈이 돌아와요','주머니, 계좌, 정산 어딘가에서 작지만 확실한 공돈이 생겨요.'],
+ ['common','금전','사려던 게 세일해요','장바구니에 넣어 둔 그것이 마침 할인해요.'],
+ ['common','금전','덤을 받아요','"하나 더 넣었어요"를 듣게 돼요.'],
+ ['common','금전','먹고 싶던 게 공짜로 생겨요','누군가 "이거 먹을래?" 하고 내미는 순간이 와요.'],
+ ['common','관계','반가운 연락이 와요','생각나던 그 사람이 먼저 안부를 물어요.'],
+ ['common','관계','말 잘 통하는 사람을 만나요','우연한 자리에서 새 친구가 생겨요.'],
+ ['common','관계','고민을 들어줄 사람이 생겨요','털어놓고 나면 마음이 훨씬 가벼워져요.'],
+ ['common','관계','맛있는 걸 사 주는 사람이 생겨요','누군가 "오늘은 내가 살게" 하는 날이 와요.'],
+ ['rare','금전','예상 못 한 보너스가 들어와요','기대 안 한 곳에서 꽤 큰 돈이 들어와요.'],
+ ['rare','관계','누군가 몰래 응원하고 있어요','이번 달, 그 마음을 알게 되는 일이 생겨요.'],
+ ['legend','금전','추첨에 당첨돼요','이벤트, 경품, 뽑기 중 하나에 크게 걸려요.'],
+ ['legend','관계','마음에 둔 사람과 가까워져요','바라던 사이로 한 걸음 가까워지는 일이 생겨요.']
+];
+const TIER = {common:{name:'일반',share:'흔하지만 확실한 행운'},rare:{name:'레어',share:'4명 중 1명만 받는 카드'},legend:{name:'전설',share:'20명 중 1명만 받는 카드'}};
+const ITEMS = ['영수증','우산','이어폰','동전','텀블러','손수건','립밤','열쇠고리','포스트잇','머리끈','볼펜','사탕'];
+const COLORS = [['민트','#7fd8be'],['버터','#ffd84d'],['코랄','#ff7a5c'],['라벤더','#b9a7f2'],['하늘','#8cc8ff'],['피치','#ffb48a'],['올리브','#a7b34a'],['로즈','#f28bb0']];
+const DOW = ['일','월','화','수','목','금','토'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fnv = s => {let h=2166136261;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h};
+const days = (y,m) => new Date(y,m,0).getDate();
+const NOW = new Date(), CY = NOW.getFullYear(), CM = NOW.getMonth()+1;
+let state = {nick:'은지', by:1996, bm:3, bd:14}, result = null, drawTimer = null;
+try{const s=JSON.parse(localStorage.getItem('lucky-input')||'null');if(s&&s.nick&&s.by)state={nick:s.nick,by:s.by,bm:s.bm,bd:s.bd}}catch(e){}
+
+const clover = (fill,stroke) => `<svg class="clover" viewBox="0 0 200 200" aria-hidden="true"><g stroke="${stroke}" stroke-width="4" fill="${fill}"><path d="M100 160 C 100 185 92 195 80 198" fill="none" stroke-linecap="round"/>${[0,90,180,270].map(a=>`<g transform="rotate(${a} 100 100)"><path d="M100 98 C 70 90 48 62 64 44 C 76 30 96 38 100 54 C 104 38 124 30 136 44 C 152 62 130 90 100 98Z"/></g>`).join('')}<circle cx="100" cy="100" r="7" fill="${stroke}"/></g></svg>`;
+
+function compute(){
+  const tm = CM, ty = CY;
+  const key = `${state.nick}|${state.by}-${state.bm}-${state.bd}|${ty}-${tm}`;
+  const h = fnv(key), h2 = fnv(key+'#'), roll = h % 100;
+  const tier = roll < 5 ? 'legend' : roll < 30 ? 'rare' : 'common';
+  const pool = R.filter(r=>r[0]===tier);
+  const r = pool[(h>>>8) % pool.length];
+  const day = 1 + (h2 % days(ty,tm));
+  const T = TYPES[h % TYPES.length];
+  return {tm, tier, cat:r[1], title:r[2], desc:r[3], day, dow:DOW[new Date(ty,tm-1,day).getDay()], item:ITEMS[(h2>>>8)%ITEMS.length], color:COLORS[(h2>>>16)%COLORS.length],
+    type:T, score:T.score};
+}
+function resultCard(res){
+  const T=res.type, lines=T.title.split('\n').map(esc).join('<br>');
+  return `<article class="rcard" style="--card-from:${T.card[0]};--card-to:${T.card[1]}"><h2>${lines}</h2><div class="art"><img src="img/cards/${T.id}.webp" alt="" width="238" height="238"><p class="score"><span>${res.tm}월 행운 점수</span><span>${res.score}점</span></p></div></article>`;
+}
+function cardHTML(res,name){
+  const t = TIER[res.tier];
+  const leafStroke = res.tier==='legend' ? '#fbfcfd' : '#3b4453';
+  return `<article class="card ${res.tier}"><div class="cl">${clover(res.color[1],leafStroke)}</div>
+    <div class="hd">${esc(name)}의 ${res.tm}월 럭키</div>
+    <span class="badge">${t.name} · ${t.share}</span>
+    <h2 class="ttl f28-Bd-Left">${esc(res.title)}</h2>
+    <p class="desc">${esc(res.desc)}</p>
+    <dl><div><dt>럭키 데이</dt><dd>${res.tm}월 ${res.day}일 (${res.dow})</dd></div><div><dt>아이템</dt><dd>${esc(res.item)}</dd></div><div><dt>컬러</dt><dd>${esc(res.color[0])}</dd></div></dl>
+    <div class="url">eunji-design.github.io/lucky</div></article>`;
+}
+function show(name){
+  clearTimeout(drawTimer);
+  const ph=$('phone'), prev=document.querySelector('.scr.on'), next=$('s-'+name);
+  if(prev!==next){
+    document.querySelectorAll('.scr.leaving').forEach(el=>{el.classList.remove('leaving');el.style.top='';});
+    if(prev){ prev.classList.remove('on');
+      if(!reduce()){ prev.style.top=(-ph.scrollTop)+'px'; prev.classList.add('leaving');
+        setTimeout(()=>{prev.classList.remove('leaving');prev.style.top='';},460); } }
+    ph.scrollTop=0; next.classList.add('on');
+    if(prev && !reduce()){ next.classList.remove('enter'); void next.offsetWidth; next.classList.add('enter'); setTimeout(()=>next.classList.remove('enter'),460); }
+  }
+  track('screen_'+name);
+  if(name==='input'){ startChat(); } else { chatRun++; $('picker').classList.remove('on'); }
+  if(name==='draw'){ $('drawStar').innerHTML=SPARK(); playSpark($('drawStar').firstChild); const dur = reduce() ? 400 : 3000; drawTimer = setTimeout(()=>{ if(document.querySelector('#s-draw.on')) show('result'); }, dur); }
+  if(name==='result'){ result = compute(); }
+  if(name==='result'){ $('resQ').textContent=`${CM}월, ${state.nick}님은`; $('s-result').style.setProperty('--res-bg',result.type.bg); $('cardSlot').innerHTML = resultCard(result); const sc=$('s-result'); sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play'); }
+}
+let toastT; function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),1800); }
+
+$('landTitle').innerHTML = `${CM}월, 나에게<br>어떤 행운이 생길까요?`;
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+/* 입력 대화: Figma 6:1639 */
+/* 별: icons/star.svg와 같은 모양. 작은 원 path → 별 path로 모양이 이어서 바뀜(SMIL), 그 뒤 한 바퀴 회전 */
+const STAR_D='M9.03245 3.67364C9.36481 2.77545 10.6352 2.77545 10.9676 3.67364L12.2503 7.14019C12.3548 7.42257 12.5774 7.64522 12.8598 7.74971L16.3264 9.03245C17.2245 9.36481 17.2245 10.6352 16.3264 10.9676L12.8598 12.2503C12.5774 12.3548 12.3548 12.5774 12.2503 12.8598L10.9676 16.3264C10.6352 17.2245 9.36481 17.2245 9.03245 16.3264L7.74971 12.8598C7.64522 12.5774 7.42257 12.3548 7.14019 12.2503L3.67364 10.9676C2.77545 10.6352 2.77545 9.36481 3.67364 9.03245L7.14019 7.74971C7.42257 7.64522 7.64522 7.42257 7.74971 7.14019L9.03245 3.67364Z', CIRCLE_D='M9.516 6.837C9.720 6.812 10.280 6.812 10.484 6.837L11.979 7.485C12.158 7.638 12.362 7.842 12.515 8.021L13.163 9.516C13.188 9.720 13.188 10.280 13.163 10.484L12.515 11.979C12.362 12.158 12.158 12.362 11.979 12.515L10.484 13.163C10.280 13.188 9.720 13.188 9.516 13.163L8.021 12.515C7.842 12.362 7.638 12.158 7.485 11.979L6.837 10.484C6.812 10.280 6.812 9.720 6.837 9.516L7.485 8.021C7.638 7.842 7.842 7.638 8.021 7.485L9.516 6.837Z';
+let sparkN=0;
+/* 별 모션: 작은 원 → 별(0.6s) 뒤 한 바퀴 회전. 2번 질문 별과 로딩 별이 같이 씀 */
+function playSpark(wrap){
+  const path=wrap.querySelector('path'), morph=wrap.querySelector('animate');
+  if(reduce()){ path.setAttribute('d',STAR_D); return; }
+  setTimeout(()=>{ try{ morph.beginElement(); }catch(e){ path.setAttribute('d',STAR_D); } },250);
+  setTimeout(()=>wrap.classList.add('spin'),850);
+}
+const SPARK=()=>{ const id='sg'+(++sparkN); return `<span class="spark-wrap" aria-hidden="true"><svg class="spark" viewBox="0 0 20 20" width="20" height="20"><defs><linearGradient id="${id}" x1="4.5" y1="6" x2="15" y2="15.5" gradientUnits="userSpaceOnUse"><stop stop-color="#49DBB7"/><stop offset="1" stop-color="#FFDF6C"/></linearGradient></defs><path d="${CIRCLE_D}" fill="url(#${id})"><animate attributeName="d" from="${CIRCLE_D}" to="${STAR_D}" dur="0.6s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1"/></path></svg></span>`; };
+const PENCIL='<img src="icons/pencil.svg" width="18" height="18" alt="">';
+let chatRun = 0, pick = {y:state.by, m:state.bm, d:state.bd}, editing = null, q2line = null;
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scrollEnd = (extra=0) => { const ph=$('phone'), last=$('chatList').lastElementChild; if(!last) return;
+  const need = last.getBoundingClientRect().bottom - ph.getBoundingClientRect().top + ph.scrollTop + 24 + extra - ph.clientHeight;
+  if(need > ph.scrollTop) ph.scrollTo({top:need, behavior: reduce()?'auto':'smooth'}); };
+const setProgress = v => { $('pFill').style.width=v+'%'; $('pPct').textContent=v+'%'; $('pFill').closest('.progress').setAttribute('aria-valuenow',v); };
+const yy = y => String(y).slice(-2);
+function group(){ const g=document.createElement('div'); g.className='group'; $('chatList').append(g); return g; }
+async function ask(g, text, run){
+  const row=document.createElement('div'); row.className='q';
+  row.innerHTML=SPARK()+'<p class="f16-Md-Left caret"></p>';
+  g.append(row); const b=row.querySelector('p'), star=row.querySelector('.spark-wrap'); scrollEnd();
+  const morph=star.querySelector('animate');
+  if(reduce()){ star.querySelector('path').setAttribute('d',STAR_D); b.textContent=text; b.classList.remove('caret'); return run===chatRun ? b : null; }
+  await wait(250); try{ morph.beginElement(); }catch(e){ star.querySelector('path').setAttribute('d',STAR_D); }
+  await wait(600); star.classList.add('spin');
+  for(const ch of text){ if(run!==chatRun) return null; b.textContent+=ch; await wait(ch==='\n'?220:/[.!?]/.test(ch)?160:38); }
+  b.classList.remove('caret'); await wait(180); return run===chatRun ? b : null;
+}
+function answer(g, text, kind){
+  const a=document.createElement('button'); a.type='button'; a.className='a f16-Md-Left'; a.dataset.kind=kind;
+  a.innerHTML='<span></span>'+PENCIL; a.firstChild.textContent=text; a.setAttribute('aria-label',text+', 수정하기');
+  a.addEventListener('click',()=>startEdit(kind)); g.append(a); scrollEnd(); return a;
+}
+let g1, g2, g3, aName, aBirth;
+async function startChat(){
+  const run=++chatRun; $('chatList').innerHTML=''; $('composer').hidden=true; $('picker').classList.remove('on'); editing=null; aName=aBirth=null; setProgress(0);
+  await wait(300);
+  g1=group(); if(!await ask(g1,`안녕하세요. 저는 행운이에요.\n${CM}월 행운을 알기 위해 이름을 알려주실래요?`,run)) return;
+  openComposer('');
+}
+function openComposer(v){ $('nick').value=v; $('sendName').disabled=!v.trim(); $('composer').hidden=false; scrollEnd(92); setTimeout(()=>$('nick').focus(),50); }
+function startEdit(kind){
+  editing=kind;
+  if(kind==='name'){ $('picker').classList.remove('on'); openComposer(state.nick); }
+  else { $('composer').hidden=true; openPicker(); }
+}
+$('nick').addEventListener('input',()=>{$('sendName').disabled=!$('nick').value.trim()});
+$('composer').addEventListener('submit',async e=>{
+  e.preventDefault(); const nick=$('nick').value.trim(); if(!nick) return;
+  const run=chatRun; state.nick=nick; $('composer').hidden=true; $('nick').blur();
+  if(editing==='name'){ editing=null; aName.firstChild.textContent=nick; aName.setAttribute('aria-label',nick+', 수정하기');
+    if(q2line) q2line.textContent=`${nick}님, 좋은 이름이에요 ☺️\n마지막으로 생년월일을 알려주세요.`; if(q2line && !aBirth) openPicker(); return; }
+  aName=answer(g1,nick,'name'); setProgress(50);
+  await wait(400);
+  g2=group(); q2line=await ask(g2,`${nick}님, 좋은 이름이에요 ☺️\n마지막으로 생년월일을 알려주세요.`,run); if(!q2line) return;
+  openPicker();
+});
+const wheelItems = (el, vals, fmt) => { el.innerHTML = vals.map(v=>`<div data-v="${v}">${fmt(v)}</div>`).join(''); };
+function setWheel(el, v){ const i=[...el.children].findIndex(c=>+c.dataset.v===v); el.scrollTop = Math.max(0,i)*44; }
+const wheelVal = el => +(el.children[Math.round(el.scrollTop/44)]||el.lastElementChild).dataset.v;
+function fillDayWheel(){ const n=days(pick.y,pick.m); if(pick.d>n) pick.d=n; wheelItems($('wd'),Array.from({length:n},(_,i)=>i+1),v=>v+'일'); setWheel($('wd'),pick.d); }
+function openPicker(){
+  const cy=new Date().getFullYear();
+  wheelItems($('wy'),Array.from({length:cy-1939},(_,i)=>cy-i),v=>v+'년');
+  wheelItems($('wm'),Array.from({length:12},(_,i)=>i+1),v=>v+'월');
+  $('picker').classList.add('on'); setTimeout(()=>scrollEnd($('picker').offsetHeight),50);
+  requestAnimationFrame(()=>{ setWheel($('wy'),pick.y); setWheel($('wm'),pick.m); fillDayWheel(); });
+}
+for(const id of ['wy','wm','wd']){
+  let t; $(id).addEventListener('scroll',()=>{ clearTimeout(t); t=setTimeout(()=>{
+    const v=wheelVal($(id)); if(id==='wy'){ if(v!==pick.y){pick.y=v; fillDayWheel();} } else if(id==='wm'){ if(v!==pick.m){pick.m=v; fillDayWheel();} } else pick.d=v; },90); });
+  $(id).addEventListener('keydown',e=>{ if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); $(id).scrollBy({top:e.key==='ArrowDown'?44:-44}); } });
+}
+$('pickDone').addEventListener('click',async()=>{
+  const run=chatRun; pick={y:wheelVal($('wy')),m:wheelVal($('wm')),d:wheelVal($('wd'))};
+  state={nick:state.nick, by:pick.y, bm:pick.m, bd:pick.d};
+  try{localStorage.setItem('lucky-input',JSON.stringify(state))}catch(e){}
+  $('picker').classList.remove('on');
+  const label=`${yy(pick.y)}년 ${pick.m}월 ${pick.d}일`;
+  if(editing==='birth' || aBirth){ editing=null; if(aBirth){ aBirth.firstChild.textContent=label; aBirth.setAttribute('aria-label',label+', 수정하기'); } return; }
+  aBirth=answer(g2,label,'birth'); setProgress(100);
+  await wait(400);
+  g3=group(); if(!await ask(g3,`느낌이 좋아요 🙌\n이대로 ${CM}월 행운을 확인해 볼까요?`,run)) return;
+  const b=document.createElement('button'); b.className='pill f16-Md-Left'; b.textContent='확인하기';
+  b.addEventListener('click',()=>{ try{localStorage.setItem('lucky-input',JSON.stringify(state))}catch(e){} show('draw'); }); g3.append(b); scrollEnd();
+});
+/* ---- 배포용: 공유, 이미지 저장, 이벤트 ---- */
+/* Amplitude 연결 전까지는 콘솔에만 남김. 키를 받으면 여기서 amplitude.track(name, props) 호출 */
+function track(name, props){ try{ if(window.amplitude) window.amplitude.track(name, props||{}); }catch(e){} }
+const oneLine = t => t.title.replace('\n',' ');
+const shareUrl = () => new URL('r/'+result.type.id+'.html', location.href.split('#')[0]).href;
+$('share').addEventListener('click', async ()=>{
+  if(!result) return;
+  const url = shareUrl(), text = `${CM}월, 나는 "${oneLine(result.type)}" 카드가 나왔어! 너는 어떤 행운이 나올까?`;
+  track('share_clicked',{type:result.type.id});
+  if(navigator.share){
+    try{ await navigator.share({title:'이번 달, 나에게 생길 럭키한 일', text, url}); track('share_completed',{type:result.type.id}); }catch(e){}
+    return;
+  }
+  try{ await navigator.clipboard.writeText(text+'\n'+url); toast('링크를 복사했어요'); track('share_completed',{type:result.type.id,via:'copy'}); }
+  catch(e){ prompt('이 링크를 복사해 주세요', url); }
+});
+
+/* 카드를 1080x1350(인스타 4:5) PNG로 그려서 저장 */
+function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+async function cardImage(){
+  const T=result.type, W=1080, H=1350, s=2.5, FF='"Pretendard Variable",Pretendard,-apple-system,sans-serif';
+  try{ await Promise.all([document.fonts.load(`600 50px ${FF}`), document.fonts.load(`700 50px ${FF}`)]); }catch(e){}
+  const img = $('cardSlot').querySelector('img'); if(!img.complete) await new Promise(r=>img.onload=r);
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const c=cv.getContext('2d');
+  c.fillStyle='#fff'; c.fillRect(0,0,W,H);
+  const bg=c.createLinearGradient(0,0,0,H); bg.addColorStop(0,T.bg+'33'); bg.addColorStop(1,'#ffffff00'); c.fillStyle=bg; c.fillRect(0,0,W,H);
+  c.textAlign='center'; c.textBaseline='middle';
+  c.fillStyle='#697383'; c.font=`600 40px ${FF}`; c.fillText('두근 두근',W/2,110);
+  c.fillStyle='#3b4453'; c.font=`600 50px ${FF}`; c.fillText(`${CM}월, ${state.nick}님은`,W/2,172);
+  const cw=320*s, ch=422*s, cx=(W-cw)/2, cy=230;
+  c.save(); c.shadowColor='rgba(0,0,0,.12)'; c.shadowBlur=40; c.shadowOffsetY=16;
+  const g=c.createLinearGradient(0,cy+ch,0,cy); g.addColorStop(0,T.card[0]); g.addColorStop(1,T.card[1]);
+  rr(c,cx,cy,cw,ch,32*s); c.fillStyle=g; c.fill(); c.restore();
+  c.fillStyle='#fbfcfd'; c.font=`600 ${22*s}px ${FF}`;
+  T.title.split('\n').forEach((l,i)=>c.fillText(l,W/2,cy+(48+32*i)*s));
+  c.drawImage(img,(W-238*s)/2,cy+108*s,238*s,238*s);
+  const label=`${CM}월 행운 점수 ${result.score}점`; c.font=`600 ${14*s}px ${FF}`;
+  const pw=c.measureText(label).width+40*s, ph=44*s, py=cy+346*s;
+  rr(c,(W-pw)/2,py,pw,ph,ph/2); c.fillStyle='rgba(0,0,0,.1)'; c.fill();
+  c.fillStyle='#fbfcfd'; c.fillText(label,W/2,py+ph/2);
+  c.fillStyle='#9aa3b1'; c.font=`500 30px ${FF}`; c.fillText(location.host+location.pathname.replace(/index\.html$/,''),W/2,H-32);
+  return new Promise(r=>cv.toBlob(r,'image/png'));
+}
+$('save').addEventListener('click', async ()=>{
+  if(!result) return;
+  track('image_save_clicked',{type:result.type.id});
+  const blob = await cardImage(), name = `lucky-${CM}월-${result.type.id}.png`;
+  const file = new File([blob], name, {type:'image/png'});
+  if(navigator.canShare && navigator.canShare({files:[file]}) && /Mobi|Android|iPhone/i.test(navigator.userAgent)){
+    try{ await navigator.share({files:[file]}); return; }catch(e){ if(e.name==='AbortError') return; }
+  }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast('이미지를 저장했어요');
+});
+
+show('landing');
+}
+</script>
+</body>
+</html>
