@@ -124,7 +124,7 @@ input,select{font:16px var(--font-family);width:100%;height:52px;border-radius:v
 @keyframes starSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .q p{min-height:48px}
 .a{display:inline-flex;gap:10px;align-items:center;padding:14px 16px;border-radius:18px 18px 0 18px;background:var(--Primary);color:var(--system-text-textWhite);box-shadow:var(--박스);border:0;font:inherit;cursor:pointer;animation:popIn .28s ease-out both;max-width:100%}
-.a img{flex:none;display:block}
+.a img,.a svg{flex:none;display:block}
 .pill{border:0;cursor:pointer;background:var(--Primary);color:var(--system-text-textWhite);border-radius:48px;padding:14px 18px;box-shadow:var(--박스);animation:popIn .28s ease-out both}
 .caret::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--Primary);animation:blink .8s steps(1) infinite}
 input,textarea{caret-color:var(--Primary)}
@@ -372,7 +372,8 @@ function playSpark(wrap){
   setTimeout(()=>wrap.classList.add('spin'),850);
 }
 const SPARK=()=>{ const id='sg'+(++sparkN); return `<span class="spark-wrap" aria-hidden="true"><svg class="spark" viewBox="0 0 20 20" width="20" height="20"><defs><linearGradient id="${id}" x1="4.5" y1="6" x2="15" y2="15.5" gradientUnits="userSpaceOnUse"><stop stop-color="#49DBB7"/><stop offset="1" stop-color="#FFDF6C"/></linearGradient></defs><path d="${CIRCLE_D}" fill="url(#${id})"><animate attributeName="d" from="${CIRCLE_D}" to="${STAR_D}" dur="0.6s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1"/></path></svg></span>`; };
-const PENCIL='<img src="icons/pencil.svg" width="18" height="18" alt="">';
+/* 연필: icons/pencil.svg 모양을 코드에 직접 넣음(파일 안 메타데이터 때문에 iOS Safari에서 안 보이던 문제) */
+const PENCIL='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M13.9992 1.96184C13.4134 1.37605 12.4636 1.37605 11.8778 1.96184L9.75698 4.0827L13.9996 8.32535L16.1205 6.20448C16.7063 5.61869 16.7063 4.66895 16.1205 4.08316L13.9992 1.96184Z" fill="currentColor"/><path d="M12.939 9.386L8.69632 5.14336L3.1274 10.7123L2.28769 14.9128C2.18273 15.4376 2.64542 15.9003 3.17021 15.7954L7.37004 14.9549L12.939 9.386Z" fill="currentColor"/></svg>';
 let chatRun = 0, pick = {y:state.by, m:state.bm, d:state.bd}, editing = null, q2line = null;
 const wait = ms => new Promise(r=>setTimeout(r,ms));
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
