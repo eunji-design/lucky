@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
 <title>이번 달, 나에게 생길 럭키한 일 | 이름과 생일로 보는 행운 카드</title>
 <meta name="description" content="이름과 생년월일만 넣으면 이번 달 나에게 찾아올 행운을 카드로 알려줘요. 같은 사람은 한 달 내내 같은 카드! 무료 행운 테스트, 친구와 결과를 비교해 보세요.">
 <meta name="keywords" content="이번달 운세, 행운 테스트, 월간 운세, 무료 운세, 행운 카드, 이름 운세, 생일 운세, 심리테스트">
@@ -211,7 +211,7 @@ input,textarea{caret-color:var(--Primary)}
 .from{font-size:15px;margin:0 0 12px}
 .mini{transform:scale(.86);transform-origin:top center;margin-bottom:-60px}
 
-@media (max-width:440px){.wrap{padding:0}.phone{max-width:none;height:100svh;min-height:0;border-radius:0;box-shadow:none}}@media (min-width:441px) and (max-height:700px){.wrap{padding:0}.phone{height:100svh;min-height:0;border-radius:0}}
+@media (max-width:440px){html,body{height:100%;overflow:hidden;overscroll-behavior:none}.wrap{padding:0;position:fixed;inset:0;align-items:flex-start}.phone{max-width:none;height:var(--vvh,100svh);min-height:0;border-radius:0;box-shadow:none;will-change:transform}}@media (min-width:441px) and (max-height:700px){.wrap{padding:0}.phone{height:100svh;min-height:0;border-radius:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -508,6 +508,20 @@ $('save').addEventListener('click', async ()=>{
 });
 
 document.querySelector('#s-landing [data-go="input"]').addEventListener('click',()=>track('landing_cta_clicked'));
+
+/* 모바일 키보드: 페이지는 고정하고, 화면 높이를 키보드 위 보이는 영역에 맞춤 */
+(function(){
+  const vv=window.visualViewport; if(!vv) return;
+  const mq=matchMedia('(max-width:440px)'), root=document.documentElement, ph=$('phone');
+  const fit=()=>{
+    if(!mq.matches){ root.style.removeProperty('--vvh'); ph.style.transform=''; return; }
+    root.style.setProperty('--vvh', Math.round(vv.height)+'px');
+    if(window.scrollY) window.scrollTo(0,0);
+    ph.style.transform = vv.offsetTop>0 ? `translateY(${Math.round(vv.offsetTop)}px)` : '';
+  };
+  vv.addEventListener('resize',()=>{ fit(); if(document.activeElement && document.activeElement.id==='nick') scrollEnd(); });
+  vv.addEventListener('scroll',fit); mq.addEventListener('change',fit); fit();
+})();
 
 show('landing');
 }
