@@ -74,7 +74,7 @@ input,select{font:16px var(--font-family);width:100%;height:52px;border-radius:v
 .clover{width:100%;height:auto;display:block}
 
 /* 랜딩: Figma 6:1280 */
-.landing{padding:122px var(--screen-paddingX) 0; /* Figma: 상단 바(74) 아래 48 */overflow:hidden}
+.landing{padding:48px var(--screen-paddingX) 0; /* 은지: 화면 맨 위에서 48 */overflow:hidden}
 .glow.top{top:-144px}
 .glow.top .b-y{left:260px;top:20px}
 .glow.top .b-g{left:150px;top:220px}
@@ -112,7 +112,7 @@ input,select{font:16px var(--font-family);width:100%;height:52px;border-radius:v
 @keyframes mqR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @keyframes mqIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}.marquee{animation:none}}
-@media (max-height:740px){.landing{padding-top:min(72px,11svh)}}
+
 @keyframes fadeTitle{0%{opacity:0}21.524%{animation-timing-function:ease-out;opacity:0}68.072%{opacity:1}100%{opacity:1}}
 
 /* 입력 대화: Figma 6:1639 */
