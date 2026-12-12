@@ -10,6 +10,7 @@
   --system-text-textWhite:#fbfcfd;
   --system-bg-bgPrimary:#ffffff;
   --system-line-linePrimary:#e6e9ef;
+  --system-text-textPlaceholder:#949ead;
   --system-line-lineSecondary:#f1f3f7;
   --system-text-textSecondary:#697383;
   /* 프로그레스바 100% 그라데이션 (Figma 변수 없음, 컴포넌트 값) */
