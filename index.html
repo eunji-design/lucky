@@ -143,7 +143,7 @@ input,textarea{caret-color:var(--Primary)}
 @keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 .composer{position:sticky;bottom:0;display:flex;padding:12px 0 24px;animation:popIn .28s ease-out both}
 .composer[hidden]{display:none}
-/* Figma 28:845 */.composer input{flex:1;height:auto;padding:14px 16px;border-radius:32px;border:1px solid var(--system-line-linePrimary);background:var(--system-bg-bgPrimary);font:500 15px/22px var(--font-family);letter-spacing:-0.3px;color:var(--system-text-textPrimary)}.composer input::placeholder{color:var(--system-text-textPlaceholder,#949ead);opacity:1}.composer input:focus-visible{outline:none}
+/* Figma 28:845 */.composer input{-webkit-appearance:none;appearance:none;background-clip:padding-box;flex:1;height:auto;padding:14px 16px;border-radius:32px;border:1px solid var(--system-line-linePrimary);background:var(--system-bg-bgPrimary,#fff);background-color:#fff;font:500 15px/22px var(--font-family);letter-spacing:-0.3px;color:var(--system-text-textPrimary)}.composer input::placeholder{color:var(--system-text-textPlaceholder,#949ead);opacity:1}.composer input:focus-visible{outline:none}
 .send{flex:none;width:52px;height:52px;border-radius:var(--button-radius);border:0;background:var(--Primary);color:var(--system-text-textWhite);display:grid;place-items:center;cursor:pointer}
 .send:disabled{opacity:.35;cursor:default}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -531,10 +531,12 @@ document.querySelector('#s-landing [data-go="input"]').addEventListener('click',
     root.classList.toggle('kb', kb);
     if(kb) root.style.setProperty('--vvh', Math.round(vv.height)+'px'); else root.style.removeProperty('--vvh');
     if(window.scrollY) window.scrollTo(0,0);
-    ph.style.transform = vv.offsetTop>0 ? `translateY(${Math.round(vv.offsetTop)}px)` : '';
+    ph.style.transform = (kb && vv.offsetTop>0) ? `translateY(${Math.round(vv.offsetTop)}px)` : '';   /* 키보드가 닫히면 위치 원래대로 */
   };
   vv.addEventListener('resize',()=>{ fit(); if(document.activeElement && document.activeElement.id==='nick') scrollEnd(); });
   vv.addEventListener('scroll',fit); mq.addEventListener('change',fit); fit();
+  /* iOS는 키보드가 닫힌 뒤에도 화면을 밀어 둔 채로 남길 때가 있어서, 입력이 끝나면 몇 번 더 제자리로 돌림 */
+  document.addEventListener('focusout',()=>{ [60,250,600].forEach(ms=>setTimeout(()=>{ window.scrollTo(0,0); fit(); },ms)); });
 })();
 
 show('landing');
