@@ -419,7 +419,7 @@ async function startChat(){
   g1=group(); if(!await ask(g1,`안녕하세요. 저는 행운이에요.\n${CM}월 행운을 알기 위해 이름을 알려주실래요?`,run)) return;
   openComposer('');
 }
-function openComposer(v){ $('nick').value=v; $('composer').hidden=false; scrollEnd(92); setTimeout(()=>$('nick').focus(),50); }
+function openComposer(v){ $('nick').value=v; $('composer').hidden=false; scrollEnd(92); setTimeout(()=>calmFocus($('nick')),50); }
 function startEdit(kind){
   editing=kind;
   if(kind==='name'){ $('picker').classList.remove('on'); openComposer(state.nick); }
@@ -523,6 +523,7 @@ document.querySelector('#s-landing [data-go="input"]').addEventListener('click',
 
 /* 모바일 키보드: 페이지는 고정하고, 화면 높이를 키보드 위 보이는 영역에 맞춤 */
 (function(){
+  window.calmFocus = el => el.focus();
   const vv=window.visualViewport; if(!vv) return;
   const mq=matchMedia('(max-width:440px)'), root=document.documentElement, ph=$('phone');
   let base = vv.height;
@@ -541,6 +542,22 @@ document.querySelector('#s-landing [data-go="input"]').addEventListener('click',
   vv.addEventListener('resize',()=>{ fit(); if(document.activeElement && document.activeElement.id==='nick') scrollEnd(); });
   vv.addEventListener('scroll',fit); mq.addEventListener('change',fit); fit();
   /* iOS는 키보드가 닫힌 뒤에도 화면을 밀어 둔 채로 남길 때가 있어서, 입력이 끝나면 몇 번 더 제자리로 돌림 */
+  /* iOS는 키보드가 가릴 위치의 입력창에 포커스하면 화면 전체를 위로 끌어올림.
+     포커스하는 순간만 입력창을 화면 맨 위로 옮겨(투명) 끌어올릴 이유를 없애고,
+     키보드가 열리면 제자리(키보드 바로 위)로 돌려놓음 */
+  window.calmFocus = el => {
+    if(!mq.matches){ el.focus(); return; }
+    const top = el.getBoundingClientRect().top;
+    el.style.transition='none'; el.style.opacity='0'; el.style.transform=`translateY(${-Math.round(top)}px)`;
+    el.focus({preventScroll:true});
+    let done=false; const back=()=>{ if(done) return; done=true; el.style.transform=''; el.style.opacity=''; el.style.transition=''; window.scrollTo(0,0); fit(); };
+    vv.addEventListener('resize',()=>setTimeout(back,30),{once:true}); setTimeout(back,700);
+  };
+  /* 입력창을 직접 눌러서 키보드를 다시 열 때도 같은 방식 */
+  document.addEventListener('touchend',e=>{
+    const el=e.target; if(!(el instanceof HTMLInputElement) || document.activeElement===el) return;
+    e.preventDefault(); calmFocus(el);
+  },{passive:false});
   document.addEventListener('focusin',()=>{ [0,120,350].forEach(ms=>setTimeout(fit,ms)); });
   document.addEventListener('focusout',()=>{ [60,250,600].forEach(ms=>setTimeout(()=>{ window.scrollTo(0,0); fit(); },ms)); });
 })();
