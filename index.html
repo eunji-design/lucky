@@ -74,7 +74,7 @@ input,select{font:16px var(--font-family);width:100%;height:52px;border-radius:v
 .clover{width:100%;height:auto;display:block}
 
 /* 랜딩: Figma 6:1280 */
-.landing{padding:min(165px,19svh) var(--screen-paddingX) 0;overflow:hidden}
+.landing{padding:122px var(--screen-paddingX) 0; /* Figma: 상단 바(74) 아래 48 */overflow:hidden}
 .glow.top{top:-144px}
 .glow.top .b-y{left:260px;top:20px}
 .glow.top .b-g{left:150px;top:220px}
@@ -97,22 +97,22 @@ input,select{font:16px var(--font-family);width:100%;height:52px;border-radius:v
 .landing>*:not(.glow){position:relative;z-index:1}
 .landing .glow{position:absolute;z-index:0}
 .eyebrow{color:var(--Primary);animation:fadeEyebrow 2s linear both}
-.land-title{text-align:center;margin-top:12px;color:var(--system-text-textPrimary);animation:fadeTitle 2s linear both}
+.land-title{text-align:center;margin-top:8px;color:var(--system-text-textPrimary);animation:fadeTitle 2s linear both}
 .cta{margin:0 calc(var(--screen-paddingX) * -1);padding:0 var(--screen-paddingX) 40px}
 .cta .btn{height:var(--button-lg-height);border-radius:var(--button-lg-radius)}
 .cta .btn{margin:0}
 @keyframes fadeEyebrow{0%{animation-timing-function:ease-out;opacity:0}68.072%{opacity:1}100%{opacity:1}}
 /* Figma 6:1280 카드 띠: 1줄 왼쪽, 2줄 오른쪽으로 끝없이 흐름. 제목 다음에 페이드인 */
-.marquee{margin:60px calc(var(--screen-paddingX) * -1) 0;display:flex;flex-direction:column;gap:18px;animation:mqIn .7s 1.36s ease-out both}
+.marquee{margin:40px calc(var(--screen-paddingX) * -1) 0;display:flex;flex-direction:column;gap:12px;animation:mqIn .7s 1.36s ease-out both}
 .mq-row{overflow:hidden}
 .mq-track{display:flex;width:max-content;animation:mqL 28s linear infinite;will-change:transform}
-.mq-track img{display:block;width:108px;height:142px;flex:none;margin-right:8px} /* 간격을 margin으로 둬야 -50%가 정확히 한 세트 */
+.mq-track img{display:block;width:101px;height:133px;flex:none;margin-right:8px} /* 간격을 margin으로 둬야 -50%가 정확히 한 세트 */
 .mq-r .mq-track{animation-name:mqR;animation-duration:32s}
 @keyframes mqL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes mqR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @keyframes mqIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}.marquee{animation:none}}
-@media (max-height:740px){.landing{padding-top:min(72px,11svh)}.marquee{margin-top:36px}}
+@media (max-height:740px){.landing{padding-top:min(72px,11svh)}}
 @keyframes fadeTitle{0%{opacity:0}21.524%{animation-timing-function:ease-out;opacity:0}68.072%{opacity:1}100%{opacity:1}}
 
 /* 입력 대화: Figma 6:1639 */
@@ -235,7 +235,7 @@ input,textarea{caret-color:var(--Primary)}
       <p class="eyebrow web-f20-Bd-Center">두근 두근</p>
       <h1 class="land-title f28-Bd-Left" id="landTitle">이번 달, 나에게<br>어떤 행운이 생길까요?</h1>
       <p class="sr">이름과 생년월일을 입력하면 이번 달 나에게 찾아올 행운을 카드로 알려주는 무료 행운 테스트예요. 같은 사람은 한 달 내내 같은 카드가 나와요.</p>
-      <div class="marquee" aria-hidden="true"><div class="mq-row mq-l"><div class="mq-track"><img src="img/landing/heart.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/bouquet.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/food.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/plane.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/trophy.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/heart.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/bouquet.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/food.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/plane.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/trophy.webp" width="108" height="142" alt="" decoding="async"></div></div><div class="mq-row mq-r"><div class="mq-track"><img src="img/landing/clover.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/flower.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/piggy.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/clap.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/rabbit.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/clover.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/flower.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/piggy.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/clap.webp" width="108" height="142" alt="" decoding="async"><img src="img/landing/rabbit.webp" width="108" height="142" alt="" decoding="async"></div></div></div>
+      <div class="marquee" aria-hidden="true"><div class="mq-row mq-l"><div class="mq-track"><img src="img/landing/heart.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/bouquet.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/food.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/plane.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/trophy.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/heart.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/bouquet.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/food.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/plane.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/trophy.webp" width="101" height="133" alt="" decoding="async"></div></div><div class="mq-row mq-r"><div class="mq-track"><img src="img/landing/clover.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/flower.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/piggy.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/clap.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/rabbit.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/clover.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/flower.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/piggy.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/clap.webp" width="101" height="133" alt="" decoding="async"><img src="img/landing/rabbit.webp" width="101" height="133" alt="" decoding="async"></div></div></div>
       <div class="spacer"></div>
       <div class="cta"><button class="btn" data-go="input">무료로 알아보기</button></div>
     </section>
