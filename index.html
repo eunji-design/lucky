@@ -525,9 +525,14 @@ document.querySelector('#s-landing [data-go="input"]').addEventListener('click',
 (function(){
   const vv=window.visualViewport; if(!vv) return;
   const mq=matchMedia('(max-width:440px)'), root=document.documentElement, ph=$('phone');
+  let base = vv.height;
   const fit=()=>{
     if(!mq.matches){ root.style.removeProperty('--vvh'); root.classList.remove('kb'); ph.style.transform=''; return; }
-    const kb = window.innerHeight - vv.height > 120;   /* 키보드가 열렸을 때만 보이는 높이에 맞춤 */
+    /* 카카오톡 등 인앱 브라우저는 키보드가 열려도 innerHeight가 같이 줄어 비교가 안 됨.
+       입력 중이 아닐 때의 화면 높이를 기준으로 기억해 두고, 입력 중 그보다 100px 넘게 줄면 키보드로 봄 */
+    const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+    if(!typing) base = vv.height;
+    const kb = (typing && vv.height < base - 100) || window.innerHeight - vv.height > 120;
     root.classList.toggle('kb', kb);
     if(kb) root.style.setProperty('--vvh', Math.round(vv.height)+'px'); else root.style.removeProperty('--vvh');
     if(window.scrollY) window.scrollTo(0,0);
@@ -536,6 +541,7 @@ document.querySelector('#s-landing [data-go="input"]').addEventListener('click',
   vv.addEventListener('resize',()=>{ fit(); if(document.activeElement && document.activeElement.id==='nick') scrollEnd(); });
   vv.addEventListener('scroll',fit); mq.addEventListener('change',fit); fit();
   /* iOS는 키보드가 닫힌 뒤에도 화면을 밀어 둔 채로 남길 때가 있어서, 입력이 끝나면 몇 번 더 제자리로 돌림 */
+  document.addEventListener('focusin',()=>{ [0,120,350].forEach(ms=>setTimeout(fit,ms)); });
   document.addEventListener('focusout',()=>{ [60,250,600].forEach(ms=>setTimeout(()=>{ window.scrollTo(0,0); fit(); },ms)); });
 })();
 
