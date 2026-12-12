@@ -135,7 +135,7 @@ input,select{font:16px var(--font-family);width:100%;height:52px;border-radius:v
 @keyframes starSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .q p{min-height:48px}
 .a{display:inline-flex;gap:10px;align-items:center;padding:14px 16px;border-radius:18px 18px 0 18px;background:var(--Primary);color:var(--system-text-textWhite);box-shadow:var(--박스);border:0;font:inherit;cursor:pointer;animation:popIn .28s ease-out both;max-width:100%}
-.a img{flex:none;display:block}
+.a img,.a svg{flex:none;display:block}
 .pill{border:0;cursor:pointer;background:var(--Primary);color:var(--system-text-textWhite);border-radius:48px;padding:14px 18px;box-shadow:var(--박스);animation:popIn .28s ease-out both}
 .caret::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--Primary);animation:blink .8s steps(1) infinite}
 input,textarea{caret-color:var(--Primary)}
@@ -204,6 +204,7 @@ input,textarea{caret-color:var(--Primary)}
 .rcard .score{display:flex;gap:4px;padding:12px 20px;border-radius:40px;background:#0000001a;margin:0;font:600 14px/20px var(--font-family);letter-spacing:-0.3px;white-space:nowrap}
 .res-btns{display:flex;gap:10px;position:sticky;bottom:0;z-index:2;padding:12px 0 calc(24px + env(safe-area-inset-bottom))}
 .rbtn{flex:1 0 0;min-width:0;height:var(--button-lg-height);border-radius:var(--button-lg-radius);border:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:10px;font-family:var(--font-family);font-size:16px;line-height:24px;font-weight:600;letter-spacing:-0.3px;cursor:pointer;white-space:nowrap}
+.rbtn svg{flex:none;display:block}
 .rbtn.tertiary{background:var(--system-btn-btnTertiary);color:var(--system-text-textSecondary)}
 .rbtn.primary{background:var(--Primary);color:var(--system-text-textWhite)}
 /* 카드 등장: 화면 밖 아래에서 제자리로 올라오며 카드 자체의 세로 중심축을 기준으로 한 바퀴 회전(rotateY, 빠르게 출발 → 천천히 멈춤) */
@@ -273,7 +274,7 @@ input,textarea{caret-color:var(--Primary)}
         <div class="res-head"><p class="f16-SemiBd-Center res-eyebrow">두근 두근</p><p class="res-q f20-SemiBd-Center" id="resQ"></p></div>
         <div id="cardSlot" class="res-slot"></div>
       </div>
-      <div class="res-btns"><button class="rbtn tertiary" id="save"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M11 3.5v10M6.8 9.6 11 13.8l4.2-4.2M4 17.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>이미지 저장</button><button class="rbtn primary" id="share"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M11 13.5V3.5M6.8 7.4 11 3.2l4.2 4.2M7 10H5.5v8h11v-8H15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>친구에게 공유</button></div>
+      <div class="res-btns"><button class="rbtn tertiary" id="save"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true" style="transform:rotate(-90deg)"><path d="M13.4815 16.2315C13.8395 15.8735 13.8395 15.2931 13.4815 14.9352L9.54636 11L13.4815 7.06485C13.8395 6.70687 13.8395 6.12647 13.4815 5.76849C13.1235 5.4105 12.5431 5.4105 12.1852 5.76849L7.60182 10.3518C7.42991 10.5237 7.33333 10.7569 7.33333 11C7.33333 11.2431 7.42991 11.4763 7.60182 11.6482L12.1852 16.2315C12.5431 16.5895 13.1235 16.5895 13.4815 16.2315Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/><path d="M8.25 11C8.25 10.4937 8.66041 10.0833 9.16667 10.0833L17.4167 10.0833C17.9229 10.0833 18.3333 10.4937 18.3333 11C18.3333 11.5063 17.9229 11.9167 17.4167 11.9167L9.16667 11.9167C8.66041 11.9167 8.25 11.5063 8.25 11Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/><path d="M4.58333 18.3333C4.07707 18.3333 3.66667 17.9229 3.66667 17.4167L3.66667 4.58333C3.66667 4.07707 4.07707 3.66667 4.58333 3.66667C5.08959 3.66667 5.5 4.07707 5.5 4.58333L5.5 17.4167C5.5 17.9229 5.0896 18.3333 4.58333 18.3333Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg>이미지 저장</button><button class="rbtn primary" id="share"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M14.059 7.02434C14.3946 7.35994 14.9387 7.35994 15.2743 7.02434C15.6099 6.68873 15.6099 6.1446 15.2743 5.809L11.6077 2.14233C11.2721 1.80672 10.7279 1.80672 10.3923 2.14233L6.72566 5.809C6.39006 6.1446 6.39006 6.68873 6.72566 7.02434C7.06127 7.35994 7.6054 7.35994 7.941 7.02434L10.0833 4.88201L10.0833 13.75C10.0833 14.2563 10.4937 14.6667 11 14.6667C11.5063 14.6667 11.9167 14.2563 11.9167 13.75L11.9167 4.88201L14.059 7.02434Z" fill="currentColor"/><path d="M4.58333 10.0833C5.08959 10.0833 5.5 10.4937 5.5 11V17.4167C5.5 17.9229 5.91041 18.3333 6.41667 18.3333H15.5833C16.0896 18.3333 16.5 17.9229 16.5 17.4167V11C16.5 10.4937 16.9104 10.0833 17.4167 10.0833C17.9229 10.0833 18.3333 10.4937 18.3333 11V17.4167C18.3333 18.9354 17.1021 20.1667 15.5833 20.1667H6.41667C4.89788 20.1667 3.66667 18.9354 3.66667 17.4167V11C3.66667 10.4937 4.07707 10.0833 4.58333 10.0833Z" fill="currentColor"/></svg>친구에게 공유</button></div>
     </section>
 
     <div class="toast" id="toast"></div>
@@ -384,7 +385,8 @@ function playSpark(wrap){
   setTimeout(()=>wrap.classList.add('spin'),850);
 }
 const SPARK=()=>{ const id='sg'+(++sparkN); return `<span class="spark-wrap" aria-hidden="true"><svg class="spark" viewBox="0 0 20 20" width="20" height="20"><defs><linearGradient id="${id}" x1="4.5" y1="6" x2="15" y2="15.5" gradientUnits="userSpaceOnUse"><stop stop-color="#49DBB7"/><stop offset="1" stop-color="#FFDF6C"/></linearGradient></defs><path d="${CIRCLE_D}" fill="url(#${id})"><animate attributeName="d" from="${CIRCLE_D}" to="${STAR_D}" dur="0.6s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1"/></path></svg></span>`; };
-const PENCIL='<img src="icons/pencil.svg" width="18" height="18" alt="">';
+/* 연필: icons/pencil.svg 모양을 코드에 직접 넣음(파일 안 메타데이터 때문에 iOS Safari에서 안 보이던 문제) */
+const PENCIL='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M13.9992 1.96184C13.4134 1.37605 12.4636 1.37605 11.8778 1.96184L9.75698 4.0827L13.9996 8.32535L16.1205 6.20448C16.7063 5.61869 16.7063 4.66895 16.1205 4.08316L13.9992 1.96184Z" fill="currentColor"/><path d="M12.939 9.386L8.69632 5.14336L3.1274 10.7123L2.28769 14.9128C2.18273 15.4376 2.64542 15.9003 3.17021 15.7954L7.37004 14.9549L12.939 9.386Z" fill="currentColor"/></svg>';
 let chatRun = 0, pick = {y:state.by, m:state.bm, d:state.bd}, editing = null, q2line = null;
 const wait = ms => new Promise(r=>setTimeout(r,ms));
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
