@@ -223,7 +223,7 @@ input,textarea{caret-color:var(--Primary)}
 .from{font-size:15px;margin:0 0 12px}
 .mini{transform:scale(.86);transform-origin:top center;margin-bottom:-60px}
 
-@media (max-width:440px){html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--system-bg-bgPrimary)}body{position:fixed;inset:0;width:100%}.wrap{padding:0;position:fixed;inset:0;align-items:flex-start;background:var(--system-bg-bgPrimary)}.phone{max-width:none;height:var(--vvh,100%);min-height:0;border-radius:0;box-shadow:none;will-change:transform}.kb .composer{padding-bottom:8px}}@media (min-width:441px) and (max-height:700px){.wrap{padding:0}.phone{height:100svh;min-height:0;border-radius:0}}
+@media (max-width:440px){html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--system-bg-bgPrimary)}body{position:fixed;inset:0;width:100%}.wrap{padding:0;position:fixed;inset:0;align-items:flex-start;background:var(--system-bg-bgPrimary)}.phone{max-width:none;height:100%;min-height:0;border-radius:0;box-shadow:none}.composer{transition:translate .22s cubic-bezier(.2,.8,.2,1)}.kb .composer{padding-bottom:8px}}@media (min-width:441px) and (max-height:700px){.wrap{padding:0}.phone{height:100svh;min-height:0;border-radius:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -521,45 +521,45 @@ $('save').addEventListener('click', async ()=>{
 
 document.querySelector('#s-landing [data-go="input"]').addEventListener('click',()=>track('landing_cta_clicked'));
 
-/* 모바일 키보드: 페이지는 고정하고, 화면 높이를 키보드 위 보이는 영역에 맞춤 */
+/* 모바일 키보드: 화면은 그대로 두고, 입력창만 키보드 높이만큼 올림 (화면 전체를 다시 그리지 않음) */
 (function(){
   window.calmFocus = el => el.focus();
   const vv=window.visualViewport; if(!vv) return;
-  const mq=matchMedia('(max-width:440px)'), root=document.documentElement, ph=$('phone');
-  let base = vv.height;
+  const mq=matchMedia('(max-width:440px)'), root=document.documentElement, ph=$('phone'), comp=$('composer'), list=$('chatList');
+  let lifted=0;
   const fit=()=>{
-    if(!mq.matches){ root.style.removeProperty('--vvh'); root.classList.remove('kb'); ph.style.transform=''; return; }
-    /* 카카오톡 등 인앱 브라우저는 키보드가 열려도 innerHeight가 같이 줄어 비교가 안 됨.
-       입력 중이 아닐 때의 화면 높이를 기준으로 기억해 두고, 입력 중 그보다 100px 넘게 줄면 키보드로 봄 */
-    const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
-    if(!typing) base = vv.height;
-    const kb = (typing && vv.height < base - 100) || window.innerHeight - vv.height > 120;
-    root.classList.toggle('kb', kb);
-    if(kb) root.style.setProperty('--vvh', Math.round(vv.height)+'px'); else root.style.removeProperty('--vvh');
     if(window.scrollY) window.scrollTo(0,0);
-    ph.style.transform = (kb && vv.offsetTop>0) ? `translateY(${Math.round(vv.offsetTop)}px)` : '';   /* 키보드가 닫히면 위치 원래대로 */
+    if(!mq.matches){ ph.style.transform=''; comp.style.translate=''; list.style.paddingBottom=''; root.classList.remove('kb'); return; }
+    const typing = document.activeElement===$('nick');
+    /* iOS가 화면을 끌어올렸다면(offsetTop) 그만큼 되돌려 화면이 제자리에 보이게 */
+    const off = typing ? Math.round(vv.offsetTop) : 0;
+    ph.style.transform = off>0 ? `translateY(${off}px)` : '';
+    /* 키보드에 가려지는 높이 = 화면 아래 끝 - 보이는 영역 아래 끝 */
+    const hidden = typing ? Math.max(0, Math.round(ph.getBoundingClientRect().bottom - (vv.offsetTop + vv.height))) : 0;
+    const lift = hidden>60 ? hidden : 0;
+    root.classList.toggle('kb', lift>0);
+    if(lift===lifted) return;
+    lifted=lift;
+    comp.style.translate = lift ? `0 ${-lift}px` : '';   /* transform은 등장 애니메이션이 쓰고 있어서 translate로 */
+    list.style.paddingBottom = lift ? (lift+24)+'px' : '';
+    if(lift) scrollEnd(lift);
   };
-  vv.addEventListener('resize',()=>{ fit(); if(document.activeElement && document.activeElement.id==='nick') scrollEnd(); });
-  vv.addEventListener('scroll',fit); mq.addEventListener('change',fit); fit();
-  /* iOS는 키보드가 닫힌 뒤에도 화면을 밀어 둔 채로 남길 때가 있어서, 입력이 끝나면 몇 번 더 제자리로 돌림 */
-  /* iOS는 키보드가 가릴 위치의 입력창에 포커스하면 화면 전체를 위로 끌어올림.
-     포커스하는 순간만 입력창을 화면 맨 위로 옮겨(투명) 끌어올릴 이유를 없애고,
-     키보드가 열리면 제자리(키보드 바로 위)로 돌려놓음 */
+  vv.addEventListener('resize',fit); vv.addEventListener('scroll',fit); mq.addEventListener('change',fit); fit();
+  /* iOS는 키보드에 가려질 자리의 입력창에 포커스하면 화면 전체를 끌어올림.
+     포커스하는 순간만 입력창을 화면 맨 위로(투명) 옮겨 끌어올릴 이유를 없애고, 바로 제자리로 */
   window.calmFocus = el => {
     if(!mq.matches){ el.focus(); return; }
     const top = el.getBoundingClientRect().top;
     el.style.transition='none'; el.style.opacity='0'; el.style.transform=`translateY(${-Math.round(top)}px)`;
     el.focus({preventScroll:true});
-    let done=false; const back=()=>{ if(done) return; done=true; el.style.transform=''; el.style.opacity=''; el.style.transition=''; window.scrollTo(0,0); fit(); };
-    vv.addEventListener('resize',()=>setTimeout(back,30),{once:true}); setTimeout(back,700);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ el.style.transform=''; el.style.opacity=''; el.style.transition=''; fit(); }));
   };
-  /* 입력창을 직접 눌러서 키보드를 다시 열 때도 같은 방식 */
   document.addEventListener('touchend',e=>{
-    const el=e.target; if(!(el instanceof HTMLInputElement) || document.activeElement===el) return;
+    const el=e.target; if(el!==$('nick') || document.activeElement===el) return;
     e.preventDefault(); calmFocus(el);
   },{passive:false});
-  document.addEventListener('focusin',()=>{ [0,120,350].forEach(ms=>setTimeout(fit,ms)); });
-  document.addEventListener('focusout',()=>{ [60,250,600].forEach(ms=>setTimeout(()=>{ window.scrollTo(0,0); fit(); },ms)); });
+  document.addEventListener('focusin',()=>{ [0,150,400].forEach(ms=>setTimeout(fit,ms)); });
+  document.addEventListener('focusout',()=>{ [50,250,600].forEach(ms=>setTimeout(fit,ms)); });
 })();
 
 show('landing');
